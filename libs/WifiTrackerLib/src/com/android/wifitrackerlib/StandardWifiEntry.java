@@ -616,6 +616,10 @@ public class StandardWifiEntry extends WifiEntry {
                 && mTargetWifiConfig.macRandomizationSetting
                 == WifiConfiguration.RANDOMIZATION_NONE) {
             return PRIVACY_DEVICE_MAC;
+        } else if (mTargetWifiConfig != null
+                && mTargetWifiConfig.macRandomizationSetting
+                == WifiConfiguration.RANDOMIZATION_ALWAYS) {
+            return PRIVACY_RANDOMIZATION_ALWAYS;
         } else {
             return PRIVACY_RANDOMIZED_MAC;
         }
@@ -630,7 +634,9 @@ public class StandardWifiEntry extends WifiEntry {
         // the CONFIGURED_NETWORKS_CHANGED broadcast for yet.
         refreshTargetWifiConfig();
         mTargetWifiConfig.macRandomizationSetting = privacy == PRIVACY_RANDOMIZED_MAC
-                ? WifiConfiguration.RANDOMIZATION_AUTO : WifiConfiguration.RANDOMIZATION_NONE;
+                ? WifiConfiguration.RANDOMIZATION_AUTO
+                : privacy == PRIVACY_RANDOMIZATION_ALWAYS
+                ? WifiConfiguration.RANDOMIZATION_ALWAYS : WifiConfiguration.RANDOMIZATION_NONE;
         mWifiManager.save(mTargetWifiConfig, null /* listener */);
     }
 
